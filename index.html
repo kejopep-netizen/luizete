@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pra você ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #ff4d6d, #ff8fa3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      animation: fadeIn 1.5s ease;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4d6d;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .mensagem {
+      display: none;
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: left;
+      animation: fadeIn 1s ease;
+    }
+
+    .assinatura {
+      margin-top: 15px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="card">
+
+      <img id="foto" src="foto1.jpg">
+
+      <h1>abre isso aqui 👇</h1>
+
+      <button onclick="proximaFoto()">ver outra foto</button>
+      <button onclick="mostrarMensagem()">ler mensagem</button>
+
+      <div class="mensagem" id="msg">
+        Anna Luiza, vou ser direto porque não gosto de guardar o que sinto.<br><br>
+
+        Tem um tempo que eu parei de olhar em volta porque ninguém me prende a atenção do jeito que você prende. O que a gente tem é diferente, e eu me pego pensando em você muito mais do que planejei.<br><br>
+
+        Gosto de quem eu sou quando tô contigo e, pra mim, hoje não tem ninguém que chegue perto do que você é.
+        
+        <div class="assinatura">— com carinho :)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let fotos = [
+      "foto1.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg",
+      "foto5.jpg",
+      "foto6.jpg"
+    ];
+
+    let index = 0;
+
+    function proximaFoto() {
+      index = (index + 1) % fotos.length;
+      document.getElementById("foto").src = fotos[index];
+    }
+
+    function mostrarMensagem() {
+      document.getElementById("msg").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
